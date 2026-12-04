@@ -1,0 +1,11 @@
+En una terminal dentro de esta carpeta, con Git instalado:
+git clone --branch catalogo-asus MiTienda.bundle TiendaWeb
+cd TiendaWeb
+git remote set-url origin https://github.com/UrielJGV/TiendaWeb.git
+git push -u origin catalogo-asus
+
+Para publicar también la demo, dentro de la misma copia:
+git push origin refs/remotes/origin/demo-asus:refs/heads/demo-asus
+
+Necesitas permiso de escritura. La rama catalogo-asus contiene la ampliación.
+El historial de la práctica inicial de 12 artículos está en main dentro del bundle.

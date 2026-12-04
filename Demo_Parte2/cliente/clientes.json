@@ -1,0 +1,34 @@
+{
+  "clientes": [
+    {
+      "id": 1,
+      "nombre": "Lucía Martín",
+      "email": "cliente1@example.test"
+    },
+    {
+      "id": 2,
+      "nombre": "Pablo Ruiz",
+      "email": "cliente2@example.test"
+    },
+    {
+      "id": 3,
+      "nombre": "Nora Gil",
+      "email": "cliente3@example.test"
+    },
+    {
+      "id": 4,
+      "nombre": "Álex Vega",
+      "email": "cliente4@example.test"
+    }
+  ],
+  "carritos": {
+    "1": {
+      "1": 2,
+      "11": 1
+    },
+    "2": {
+      "2": 1,
+      "6": 2
+    }
+  }
+}

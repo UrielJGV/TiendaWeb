@@ -1,0 +1,12 @@
+Extrae toda la carpeta y haz doble clic en ABRIR_TIENDA.html. En la demo
+puedes probar el catálogo y el carrito sin instalar nada. Al recargar se
+restablecen los datos de ejemplo.
+
+Para probar persistencia con Supabase, abre Documentacion/MiTienda_ASUS_Memoria.pdf.
+Si ya tienes instalada la práctica inicial, ejecuta solo bd/ampliar-asus.sql
+y copia la URL y la clave pública de tu proyecto en el nuevo cliente/config.js.
+
+Para clase: el enunciado original pide 12 productos. Esta ampliación contiene
+30 y se conserva por separado de la entrega original. Los precios son
+orientativos y el stock es de prueba. En Capturas están las ocho imágenes de
+la aplicación. En Git encontrarás el historial y los comandos de publicación.
