@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#183c32"><title>MiTienda · Tecnología de escritorio</title>
+  <link rel="icon" href="iconos/shopping-bag.svg">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css"><link rel="stylesheet" href="estilos.css">
+  <script defer src="config.js"></script><script defer src="datos.js"></script><script defer src="fichas.js"></script><script defer src="muestra.js"></script><script defer src="demo-local.js"></script><script defer src="pedidos.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="marco cabecera"><a class="marca" href="#inicio"><span class="marca-icono" aria-hidden="true">M</span>MiTienda</a>
+    <div class="sesion"><a class="ir-pedidos" href="#mis-pedidos">Mis pedidos</a><label for="cliente">Cliente</label><select class="form-select" id="cliente"><option>Cargando…</option></select><a class="enlace-carrito" href="#carrito"><img src="iconos/shopping-bag.svg" alt="">Carrito (<span id="contador">0</span>)</a></div>
+  </div></header>
+  <main id="inicio" class="marco"><section class="escaparate" aria-label="Portátil destacado">
+    <div class="hero-copy"><p class="etiqueta-hero">Portátiles ASUS</p><h1>Zenbook 14 <em>OLED</em></h1>
+    <p>14 pulgadas para llevar tus ideas a clase.</p><button id="destacado" type="button" disabled>Ver portátil <span aria-hidden="true">→</span></button></div>
+    <div class="hero-foto"><img src="imagenes/asus-1.webp" alt="ASUS Zenbook 14 OLED abierto en acabado plateado"></div></section>
+    <div class="barra-catalogo"><div><h2>Catálogo</h2><p id="resumen"></p></div><div class="herramientas">
+    <label>Buscar<input type="search" id="buscar" placeholder="Modelo, RTX, OLED…" autocomplete="off"></label>
+    <label>Ordenar<select id="orden"><option value="destacados">Destacados</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option></select></label></div></div>
+    <div id="errores" aria-live="polite"></div>
+    <div class="distribucion"><section aria-label="Catálogo de productos">
+      <nav id="filtros" aria-label="Filtrar por categoría"></nav><p class="coincidencias" id="coincidencias" role="status"></p><div id="productos" class="productos" aria-live="polite">Cargando catálogo…</div>
+    </section>
+    <aside id="carrito" aria-labelledby="tit-carrito"><div class="panel-top"><p class="kicker">Pedido actual</p><h2 id="tit-carrito">Tu carrito</h2><p id="titular"></p></div>
+      <div id="lineas"></div><div class="pie"><div class="total"><span>Total</span><strong id="total">0,00 €</strong></div>
+      <button id="comprar" class="btn comprar" disabled>Comprar <span aria-hidden="true">→</span></button><div id="mensaje" role="status"></div></div>
+    </aside></div>
+  <section id="mis-pedidos"><h2>Mis pedidos</h2><p id="avisos-pedidos" role="alert"></p><p id="resultado-pedido" role="status"></p><div id="lista-pedidos"></div></section>
+  </main><dialog id="ficha" aria-labelledby="nombre-ficha"><button class="cerrar" aria-label="Cerrar ficha" type="button">×</button><div id="contenido-ficha"></div></dialog>
+  <footer class="marco">MiTienda <span>Proyecto de clase · Precios orientativos</span></footer>
+</body></html>
