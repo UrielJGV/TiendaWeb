@@ -120,6 +120,7 @@ function pintar() {
   $('total').textContent=completo || !unidades ? dinero(total) : '—';
   $('contador').textContent=unidades;
   pintarPedidos();
+  pintarVentas();
   $('comprar').disabled=!habilitado || !unidades || !completo;
 }
 async function operar(accion,id=null) {
@@ -144,7 +145,7 @@ document.addEventListener('click',e=>{
     if ($('ficha').open) $('ficha').close();
     operar(boton.dataset.accion,Number(boton.dataset.id));
   }
-  else if (boton.id==='comprar') operar('comprar');
+  else if (boton.id==='comprar') location.hash='compra';
 });
 async function iniciar() {
   estado.ocupado=true;

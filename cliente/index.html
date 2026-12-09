@@ -5,13 +5,13 @@
   <meta name="theme-color" content="#183c32"><title>MiTienda · Tecnología de escritorio</title>
   <link rel="icon" href="iconos/shopping-bag.svg">
   <link rel="stylesheet" href="vendor/bootstrap.min.css"><link rel="stylesheet" href="estilos.css">
-  <script defer src="config.js"></script><script defer src="datos.js"></script><script defer src="fichas.js"></script><script defer src="muestra.js"></script><script defer src="demo-local.js"></script><script defer src="pedidos.js"></script><script defer src="app.js"></script>
+  <script defer src="config.js"></script><script defer src="datos.js"></script><script defer src="fichas.js"></script><script defer src="muestra.js"></script><script defer src="demo-local.js"></script><script defer src="pedidos.js"></script><script defer src="ventas.js"></script><script defer src="app.js"></script>
 </head>
 <body>
   <header><div class="marco cabecera"><a class="marca" href="#inicio"><span class="marca-icono" aria-hidden="true">M</span>MiTienda</a>
-    <div class="sesion"><a class="ir-pedidos" href="#mis-pedidos">Mis pedidos</a><label for="cliente">Cliente</label><select class="form-select" id="cliente"><option>Cargando…</option></select><a class="enlace-carrito" href="#carrito"><img src="iconos/shopping-bag.svg" alt="">Carrito (<span id="contador">0</span>)</a></div>
+    <nav class="secciones" aria-label="Secciones de la tienda"><a href="#inicio">Tienda</a><a href="#preventas">Preventas</a></nav><div class="sesion"><a class="ir-pedidos" href="#mis-pedidos">Mis pedidos</a><label for="cliente">Cliente</label><select class="form-select" id="cliente"><option>Cargando…</option></select><a class="enlace-carrito" href="#carrito"><img src="iconos/shopping-bag.svg" alt="">Carrito (<span id="contador">0</span>)</a></div>
   </div></header>
-  <main id="inicio" class="marco"><section class="escaparate" aria-label="Portátil destacado">
+  <main id="inicio" class="marco"><div id="tienda-base"><section class="escaparate" aria-label="Portátil destacado">
     <div class="hero-copy"><p class="etiqueta-hero">Portátiles ASUS</p><h1>Zenbook 14 <em>OLED</em></h1>
     <p>14 pulgadas para llevar tus ideas a clase.</p><button id="destacado" type="button" disabled>Ver portátil <span aria-hidden="true">→</span></button></div>
     <div class="hero-foto"><img src="imagenes/asus-1.webp" alt="ASUS Zenbook 14 OLED abierto en acabado plateado"></div></section>
@@ -27,6 +27,28 @@
       <button id="comprar" class="btn comprar" disabled>Comprar <span aria-hidden="true">→</span></button><div id="mensaje" role="status"></div></div>
     </aside></div>
   <section id="mis-pedidos"><h2>Mis pedidos</h2><p id="avisos-pedidos" role="alert"></p><p id="resultado-pedido" role="status"></p><div id="lista-pedidos"></div></section>
+  </div>
+  <section id="preventas" hidden>
+    <div class="pre-cab"><p class="kicker">Reservas de gaming</p><h1>Preventas<span>.</span></h1><p>Reserva consolas, audio y juegos para Steam en esta tienda de clase.</p></div>
+    <div class="pre-layout"><div class="pre-grid" id="pre-productos"></div>
+      <aside class="pre-cesta"><div class="panel-top"><p class="kicker">Selección actual</p><h2>Tu reserva</h2></div>
+      <div class="pie"><div id="pre-lineas"></div><div class="total">Total <strong id="pre-total"></strong></div>
+      <button id="pre-continuar" class="btn comprar">Revisar reserva →</button><p class="mini" id="pre-aviso" role="status"></p></div></aside></div>
+    <h2 class="subventas">Mis reservas</h2><p class="mini">Reservas de clase guardadas por cliente en este navegador. La dirección se usa solo para el resumen de entrega.</p><div id="pre-historial"></div>
+  </section>
+  <section id="finalizar" hidden><a id="regresar">← Volver</a><h1 id="titulo-pago">Finalizar compra</h1>
+   <div class="pre-layout"><form id="form-entrega"><h2>Datos de entrega</h2><p class="mini">Simulación de clase. Utiliza datos ficticios.</p>
+   <label>Nombre del destinatario<input name="nombre" required maxlength="80"></label>
+   <label>Correo electrónico<input name="correo" type="email" placeholder="cliente@example.com" required maxlength="120"></label>
+   <fieldset id="campos-envio"><legend>Dirección de envío</legend>
+     <label>Calle y número<input name="calle" required maxlength="140"></label>
+     <div class="dos"><label>Código postal<input name="cp" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" title="Cinco cifras" required></label>
+     <label>Localidad<input name="localidad" required maxlength="80"></label></div>
+     <p class="mini">Envío simulado dentro de España.</p></fieldset>
+   <p id="aviso-digital" class="mini" hidden>Entrega digital simulada. Solo se necesita el correo.</p>
+   <button id="confirmar-venta" class="btn comprar" type="submit">Confirmar</button><p id="error-venta" role="alert"></p></form>
+   <aside><div class="panel-top"><h2>Resumen</h2></div><div class="pie" id="resumen-venta"></div></aside></div></section>
+  <section id="confirmacion" hidden><p class="kicker">MiTienda</p><h1 id="titulo-confirmacion"></h1><p id="recibo" role="status"></p><a id="volver-tienda">Volver a la tienda →</a></section>
   </main><dialog id="ficha" aria-labelledby="nombre-ficha"><button class="cerrar" aria-label="Cerrar ficha" type="button">×</button><div id="contenido-ficha"></div></dialog>
   <footer class="marco">MiTienda <span>Proyecto de clase · Precios orientativos</span></footer>
 </body></html>
