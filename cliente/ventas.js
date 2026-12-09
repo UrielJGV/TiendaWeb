@@ -5,6 +5,16 @@ const ofertas=[
   {id:'hollow',nombre:'Hollow Knight',tipo:'Clave Steam',detalle:'PC · Aventura y exploración',precio:1199,img:'hollow.jpg',digital:true},
   {id:'stardew',nombre:'Stardew Valley',tipo:'Clave Steam',detalle:'PC · Simulación de granja',precio:1299,img:'stardew.jpg',digital:true}
 ];
+ofertas.push(...juegosNuevos,...portatilesNuevos);
+for(const modelo of coleccionWS){
+  for(const talla of tallasWS) ofertas.push({...modelo,id:modelo.id+'-'+talla,nombre:modelo.nombre+' · '+modelo.detalle+' · '+talla});
+}
+function cardReserva(o,moda=false){
+  const media=o.atlas===undefined?'<img loading="lazy" src="imagenes/'+o.img+'" alt="'+escapar(o.nombre)+'">':
+    '<span class="caratula" role="img" aria-label="'+escapar(o.nombre)+'" style="background-image:url(imagenes/steam-'+o.atlas+'.webp);background-position:'+o.pos*25+'% center"></span>';
+  const talla=moda?'<label>Talla <select aria-label="Talla de '+escapar(o.nombre)+'">'+tallasWS.map(t=>'<option>'+t+'</option>').join('')+'</select></label>':'';
+  return `<article class="pre-card"><div class="pre-img ${o.digital?'digital':''}">${media}</div><div class="info"><p class="familia">${escapar(o.tipo)}</p><h3>${escapar(o.nombre)}</h3><p class="desc">${escapar(o.detalle)}</p>${talla}<div class="precio"><strong>${dinero(o.precio)}</strong><button class="sumar" ${moda?'data-modelo':'data-pre'}="${o.id}" ${estado.ocupado||!estado.cliente?'disabled':''}>Reservar</button></div></div></article>`;
+}
 const reservaKey='mitienda-preventas-v1';
 let confirmacionVenta=null, clienteFormulario=null, ultimaVista='';
 function datosReservas(){
@@ -35,11 +45,19 @@ function cestaVenta(v){
 }
 function monto(lineas){return lineas.reduce((s,l)=>s+l.precio*l.cantidad,0);}
 function pintarVentas(){
-  const v=vistaVentas(),pre=v==='preventas',pago=esCheckout(v),fin=v==='confirmado'&&confirmacionVenta?.cliente===estado.cliente;
+  const v=vistaVentas(),moda=v==='women-secret',pre=v==='preventas'||moda,pago=esCheckout(v),fin=v==='confirmado'&&confirmacionVenta?.cliente===estado.cliente;
   $('tienda-base').hidden=pre||pago||fin; $('preventas').hidden=!pre; $('finalizar').hidden=!pago; $('confirmacion').hidden=!fin;
-  document.querySelectorAll('.secciones a').forEach((a,i)=>a.setAttribute('aria-current',(i===1?(pre||v==='reserva'):(!pre&&v!=='reserva'))?'page':'false'));
+  const seccion=moda?'#women-secret':(pre||v==='reserva')?'#preventas':'#inicio';
+  document.querySelectorAll('.secciones a').forEach(a=>a.setAttribute('aria-current',a.hash===seccion?'page':'false'));
   if(pre){
-    $('pre-productos').innerHTML=ofertas.map(o=>`<article class="pre-card"><div class="pre-img ${o.digital?'digital':''}"><img src="imagenes/${o.img}" alt="${o.nombre}"></div><div class="info"><p class="familia">${o.tipo}</p><h3>${o.nombre}</h3><p class="desc">${o.detalle}</p><div class="precio"><strong>${dinero(o.precio)}</strong><button class="sumar" data-pre="${o.id}" ${estado.ocupado||!estado.cliente?'disabled':''}>Reservar</button></div></div></article>`).join('');
+    if(ultimaVista!==v)$('buscar-reserva').value='';
+    const cabecera=document.querySelector('.pre-cab');
+    cabecera.querySelector('h1').textContent=moda?'Women’secret':'Preventas';
+    cabecera.querySelector('.kicker').textContent=moda?'Ropa interior':'Reservas de gaming';
+    cabecera.querySelector('p:last-child').textContent=moda?'Elige modelo, color y talla para tu reserva de clase.':'Consolas, auriculares y 52 juegos de Steam para reservar.';
+    const seleccion=moda?coleccionWS:ofertas.filter(o=>o.tipo!=='Women’secret'&&o.tipo!=='Portátil');
+    const q=normalizar($('buscar-reserva').value.trim());
+    $('pre-productos').innerHTML=seleccion.filter(o=>normalizar(o.nombre+' '+o.tipo+' '+o.detalle).includes(q)).map(o=>cardReserva(o,moda)).join('')||'<p>No hay coincidencias.</p>';
     try{
       const lineas=cestaVenta('reserva'),r=reservaCliente();
       $('pre-lineas').innerHTML=lineas.map(o=>`<div class="pre-linea"><strong>${o.nombre}</strong><div><button aria-label="Restar ${o.nombre}" data-resta="${o.id}">−</button> ${o.cantidad} <button aria-label="Sumar ${o.nombre}" data-pre="${o.id}">+</button> · ${dinero(o.precio*o.cantidad)}</div></div>`).join('')||'<p>Tu reserva está vacía.</p>';
@@ -70,20 +88,23 @@ function pintarVentas(){
 }
 window.addEventListener('hashchange',()=>{
   pintarVentas();
-  if(['preventas','compra','reserva','confirmado'].includes(vistaVentas()))window.scrollTo(0,0);
+  if(['preventas','women-secret','compra','reserva','confirmado'].includes(vistaVentas()))window.scrollTo(0,0);
   else document.getElementById(vistaVentas())?.scrollIntoView();
 });
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');
   if(!b||b.disabled||estado.ocupado||!estado.cliente)return;
   if(b.id==='pre-continuar'){location.hash='reserva';return;}
-  const id=b.dataset.pre||b.dataset.resta;
+  const modelo=b.dataset.modelo;
+  const id=modelo?modelo+'-'+b.closest('.pre-card').querySelector('select').value:b.dataset.pre||b.dataset.resta||b.dataset.portatil;
   if(!ofertas.some(o=>o.id===id))return;
   try{
-    editarReserva(r=>{const n=(r.cesta[id]||0)+(b.dataset.pre?1:-1);if(n>0)r.cesta[id]=n;else delete r.cesta[id];});
+    editarReserva(r=>{const n=(r.cesta[id]||0)+(b.dataset.resta?-1:1);if(n>0)r.cesta[id]=n;else delete r.cesta[id];});
+    if(b.dataset.portatil){if($('ficha').open)$('ficha').close();location.hash='reserva';}
     $('pre-aviso').textContent='Reserva actualizada.';pintarVentas();
   }catch{ $('pre-aviso').textContent='No se ha podido guardar la reserva en este dispositivo.'; }
 });
+document.querySelector('#buscar-reserva').addEventListener('input',pintarVentas);
 document.addEventListener('submit',async e=>{
   if(e.target.id!=='form-entrega')return;
   e.preventDefault();

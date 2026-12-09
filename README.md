@@ -12,3 +12,9 @@ La aplicación actual vive en **cliente/**. Permite consultar pedidos, repetir s
 4. Abre la tienda y comprueba el historial de Mario (109,75 €), el mensaje de Ana y la compra inicial de Lucía (54,70 €).
 
 La página de entrega es **/TiendaWeb/cliente/**. La memoria y las capturas del catálogo anterior siguen disponibles en **Documentacion/** y **Capturas/**. La demo y el historial de Git de la versión anterior se conservan en sus carpetas originales.
+
+## Reservas, tallas y entrega
+
+Todas las entradas HTML abren la tienda de cliente/. El carrito solo se compra después de revisar los datos de entrega y pulsar Confirmar compra. Las reservas se guardan por cliente en este navegador. Los artículos físicos requieren una dirección ficticia en España. Para las claves solo se pide el correo y el nombre.
+
+Los cinco portátiles nuevos aparecen en Portátiles y admiten reservas. Para incorporarlos al stock compartido de Supabase puede ejecutarse bd/ampliar-portatiles.sql. La tienda detecta sus filas y activa Añadir al carrito sin duplicar productos.

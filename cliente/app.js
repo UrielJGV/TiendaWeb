@@ -32,7 +32,11 @@ function informar(area,error) {
 async function cargarCatalogo() {
   try {
     const datos=await tienda.catalogo();
-    estado.productos=datos.productos; estado.categorias=datos.categorias; estado.catalogoOK=true;
+    const categoria=datos.categorias.find(c=>c.nombre==='Portátiles');
+    const adicionales=categoria ? portatilesNuevos.flatMap((o,i)=>datos.productos.some(p=>p.nombre===o.nombre)?[]:[{
+      id:-100-i,nombre:o.nombre,descripcion:o.detalle,precio:o.precio/100,categoria_id:categoria.id,oferta:o.id
+    }]) : [];
+    estado.productos=[...datos.productos,...adicionales]; estado.categorias=datos.categorias; estado.catalogoOK=true;
     informar('catalogo');
   } catch(e) { estado.catalogoOK=false; estado.productos=[]; estado.categorias=[]; informar('catalogo',e); }
 }
@@ -51,6 +55,11 @@ async function cargarCarrito() {
   } catch(e) { informar('carrito',e); }
 }
 const normalizar = texto => String(texto).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+for(const o of portatilesNuevos) fichas[o.nombre]={sku:o.sku,detalle:o.detalle,foto:'imagenes/'+o.img,fuente:o.fuente};
+function botonProducto(p,habilitado,etiqueta) {
+  if(p.oferta)return '<button class="sumar" data-portatil="'+escapar(p.oferta)+'" '+(habilitado?'':'disabled')+'>Reservar</button>';
+  return '<button class="sumar" data-accion="sumar" data-id="'+Number(p.id)+'" aria-label="Añadir '+escapar(p.nombre)+'" '+(habilitado&&p.stock>0?'':'disabled')+'>'+etiqueta+'</button>';
+}
 const ordenEditorial=new Map(['ASUS Zenbook 14 OLED','ASUS TUF Gaming A16','ASUS Vivobook 15','ASUS ROG G700',...Object.keys(fichas).filter(n=>!['ASUS Zenbook 14 OLED','ASUS TUF Gaming A16','ASUS Vivobook 15','ASUS ROG G700'].includes(n))].map((nombre,i)=>[nombre,i]));
 function visibles(productos,filtro) {
   const consulta=normalizar($('buscar').value.trim());
@@ -68,13 +77,13 @@ function abrirFicha(p) {
   if (!p) return;
   const f=fichas[p.nombre];
   const img=f?.foto || imagenes.get(p.nombre) || 'iconos/shopping-bag.svg';
-  const comprar=estado.cliente && estado.carritoOK && !estado.ocupado && p.stock>0;
+  const comprar=estado.cliente && estado.carritoOK && !estado.ocupado;
   $('contenido-ficha').innerHTML=`<img class="imagen-ficha" alt="" src="${img}"><div class="datos-ficha">
     <p class="familia">${escapar(estado.categorias.find(c=>c.id===p.categoria_id)?.nombre || '')}</p>
     <h2 id="nombre-ficha">${escapar(p.nombre)}</h2><p class="modelo">${escapar(f?.sku || '')}</p>
     <p>${escapar(p.descripcion)}</p><p>${escapar(f?.detalle || '')}</p>
-    <p><strong>${euro.format(p.precio)}</strong> · ${p.stock ? Number(p.stock)+' disponibles':'Agotado'}</p>
-    <button class="sumar" data-accion="sumar" data-id="${Number(p.id)}" ${comprar?'':'disabled'}>Añadir al carrito</button>
+    <p><strong>${euro.format(p.precio)}</strong> · ${p.oferta?'Disponible para reservar':p.stock ? Number(p.stock)+' disponibles':'Agotado'}</p>
+    ${botonProducto(p,comprar,'Añadir al carrito')}
     ${f ? '<a class="referencia-foto" href="'+escapar(f.fuente)+'" target="_blank" rel="noopener">Foto y referencia del modelo ↗</a>' : ''}
     </div>`;
   $('ficha').showModal();
@@ -102,7 +111,7 @@ function pintar() {
       <img src="${imagen}" alt="" loading="lazy" decoding="async">
       ${p.stock===0?'<span class="agotado">Agotado</span>':''}</button>
       <div class="info"><p class="familia">${escapar(categoria)}</p><h3>${escapar(p.nombre)}</h3><p class="desc">${escapar(p.descripcion)}</p>
-      <p class="nota-producto">${mediaProducto(p.id)}</p><div class="precio"><strong>${euro.format(p.precio)}</strong><button class="sumar" data-accion="sumar" data-id="${Number(p.id)}" aria-label="Añadir ${escapar(p.nombre)}" ${habilitado && p.stock>0?'':'disabled'}>+ Añadir</button></div></div></article>`;
+      <p class="nota-producto">${mediaProducto(p.id)}</p><div class="precio"><strong>${euro.format(p.precio)}</strong>${botonProducto(p,habilitado,'+ Añadir')}</div></div></article>`;
   }).join('') || (estado.catalogoOK ? '<p>No hay productos'+(productos.length?' que coincidan con tu búsqueda o categoría.':'.')+'</p>' : '');
   let unidades=0,total=0;
   let completo=estado.catalogoOK;

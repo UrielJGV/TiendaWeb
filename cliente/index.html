@@ -4,12 +4,12 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#183c32"><title>MiTienda · Tecnología de escritorio</title>
   <link rel="icon" href="iconos/shopping-bag.svg">
-  <link rel="stylesheet" href="vendor/bootstrap.min.css"><link rel="stylesheet" href="estilos.css">
-  <script defer src="config.js"></script><script defer src="datos.js"></script><script defer src="fichas.js"></script><script defer src="muestra.js"></script><script defer src="demo-local.js"></script><script defer src="pedidos.js"></script><script defer src="ventas.js"></script><script defer src="app.js"></script>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css?v=entrega3"><link rel="stylesheet" href="estilos.css?v=entrega3">
+  <script defer src="config.js?v=entrega3"></script><script defer src="datos.js?v=entrega3"></script><script defer src="fichas.js?v=entrega3"></script><script defer src="muestra.js?v=entrega3"></script><script defer src="demo-local.js?v=entrega3"></script><script defer src="pedidos.js?v=entrega3"></script><script defer src="colecciones.js?v=entrega3"></script><script defer src="ventas.js?v=entrega3"></script><script defer src="app.js?v=entrega3"></script>
 </head>
 <body>
   <header><div class="marco cabecera"><a class="marca" href="#inicio"><span class="marca-icono" aria-hidden="true">M</span>MiTienda</a>
-    <nav class="secciones" aria-label="Secciones de la tienda"><a href="#inicio">Tienda</a><a href="#preventas">Preventas</a></nav><div class="sesion"><a class="ir-pedidos" href="#mis-pedidos">Mis pedidos</a><label for="cliente">Cliente</label><select class="form-select" id="cliente"><option>Cargando…</option></select><a class="enlace-carrito" href="#carrito"><img src="iconos/shopping-bag.svg" alt="">Carrito (<span id="contador">0</span>)</a></div>
+    <nav class="secciones" aria-label="Secciones de la tienda"><a href="#inicio">Tienda</a><a href="#preventas">Preventas</a><a href="#women-secret">Women’secret</a></nav><div class="sesion"><a class="ir-pedidos" href="#mis-pedidos">Mis pedidos</a><label for="cliente">Cliente</label><select class="form-select" id="cliente"><option>Cargando…</option></select><a class="enlace-carrito" href="#carrito"><img src="iconos/shopping-bag.svg" alt="">Carrito (<span id="contador">0</span>)</a></div>
   </div></header>
   <main id="inicio" class="marco"><div id="tienda-base"><section class="escaparate" aria-label="Portátil destacado">
     <div class="hero-copy"><p class="etiqueta-hero">Portátiles ASUS</p><h1>Zenbook 14 <em>OLED</em></h1>
@@ -24,13 +24,13 @@
     </section>
     <aside id="carrito" aria-labelledby="tit-carrito"><div class="panel-top"><p class="kicker">Pedido actual</p><h2 id="tit-carrito">Tu carrito</h2><p id="titular"></p></div>
       <div id="lineas"></div><div class="pie"><div class="total"><span>Total</span><strong id="total">0,00 €</strong></div>
-      <button id="comprar" class="btn comprar" disabled>Comprar <span aria-hidden="true">→</span></button><div id="mensaje" role="status"></div></div>
+      <button id="comprar" class="btn comprar" disabled>Revisar compra <span aria-hidden="true">→</span></button><div id="mensaje" role="status"></div></div>
     </aside></div>
   <section id="mis-pedidos"><h2>Mis pedidos</h2><p id="avisos-pedidos" role="alert"></p><p id="resultado-pedido" role="status"></p><div id="lista-pedidos"></div></section>
   </div>
   <section id="preventas" hidden>
     <div class="pre-cab"><p class="kicker">Reservas de gaming</p><h1>Preventas<span>.</span></h1><p>Reserva consolas, audio y juegos para Steam en esta tienda de clase.</p></div>
-    <div class="pre-layout"><div class="pre-grid" id="pre-productos"></div>
+    <div class="pre-layout"><div><label class="busca-reserva">Buscar en esta sección<input id="buscar-reserva" type="search" placeholder="Nombre del producto"></label><div class="pre-grid" id="pre-productos"></div></div>
       <aside class="pre-cesta"><div class="panel-top"><p class="kicker">Selección actual</p><h2>Tu reserva</h2></div>
       <div class="pie"><div id="pre-lineas"></div><div class="total">Total <strong id="pre-total"></strong></div>
       <button id="pre-continuar" class="btn comprar">Revisar reserva →</button><p class="mini" id="pre-aviso" role="status"></p></div></aside></div>

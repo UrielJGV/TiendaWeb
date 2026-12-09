@@ -1,5 +1,5 @@
 // El proyecto Supabase tiene prioridad. La demostración identifica su almacenamiento local.
-if (!SUPABASE_URL && !SUPABASE_PUBLIC_KEY) {
+if (location.protocol==='file:' || (!SUPABASE_URL && !SUPABASE_PUBLIC_KEY)) {
   const clave='mitienda-reunion-demo-v1';
   const aviso=document.createElement('p');
   aviso.className='alert alert-secondary';
