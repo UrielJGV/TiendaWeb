@@ -56,9 +56,22 @@ function pintarVentas(){
     cabecera.querySelector('h1').textContent=moda?'Women’secret':'Preventas';
     cabecera.querySelector('.kicker').textContent=moda?'Ropa interior':'Reservas de gaming';
     cabecera.querySelector('p:last-child').textContent=moda?'Elige modelo, color y talla para tu reserva de clase.':'Consolas, auriculares y 52 juegos de Steam para reservar.';
-    const seleccion=moda?coleccionWS:ofertas.filter(o=>o.tipo!=='Women’secret'&&o.tipo!=='Portátil');
-    const q=normalizar($('buscar-reserva').value.trim());
-    $('pre-productos').innerHTML=seleccion.filter(o=>normalizar(o.nombre+' '+o.tipo+' '+o.detalle).includes(q)).map(o=>cardReserva(o,moda)).join('')||'<p>No hay coincidencias.</p>';
+    const consulta=normalizar($('buscar-reserva').value.trim());
+    const coincide=o=>normalizar(o.nombre+' '+o.tipo+' '+o.detalle).includes(consulta);
+    const equipos=ofertas.filter(o=>o.tipo==='Consola'||o.tipo==='Auriculares');
+    const productos=(moda?coleccionWS:equipos).filter(coincide);
+    $('titulo-equipo').hidden=moda||!productos.length;
+    $('grupo-steam').hidden=moda;
+    $('pre-productos').innerHTML=productos.map(o=>cardReserva(o,moda)).join('')||(moda?'<p>No hay modelos con ese nombre o color.</p>':'');
+    if(!moda){
+      const orden=$('orden-steam').value;
+      const juegos=ofertas.filter(o=>o.digital&&coincide(o)).sort((a,b)=>{
+        const precio=orden==='asc'?a.precio-b.precio:orden==='desc'?b.precio-a.precio:0;
+        return precio||a.nombre.localeCompare(b.nombre,'es',{numeric:true,sensitivity:'base'});
+      });
+      $('cuenta-steam').textContent=juegos.length===1?'1 juego':juegos.length+' juegos';
+      $('juegos-steam').innerHTML=juegos.map(o=>cardReserva(o)).join('')||'<p>No hay juegos que coincidan con tu búsqueda.</p>';
+    }
     try{
       const lineas=cestaVenta('reserva'),r=reservaCliente();
       $('pre-lineas').innerHTML=lineas.map(o=>`<div class="pre-linea"><strong>${o.nombre}</strong><div><button aria-label="Restar ${o.nombre}" data-resta="${o.id}">−</button> ${o.cantidad} <button aria-label="Sumar ${o.nombre}" data-pre="${o.id}">+</button> · ${dinero(o.precio*o.cantidad)}</div></div>`).join('')||'<p>Tu reserva está vacía.</p>';
@@ -105,6 +118,7 @@ document.addEventListener('click',e=>{
     $('pre-aviso').textContent='Reserva actualizada.';pintarVentas();
   }catch{ $('pre-aviso').textContent='No se ha podido guardar la reserva en este dispositivo.'; }
 });
+document.querySelector('#orden-steam').addEventListener('change',pintarVentas);
 document.querySelector('#buscar-reserva').addEventListener('input',pintarVentas);
 document.addEventListener('submit',async e=>{
   if(e.target.id!=='form-entrega')return;

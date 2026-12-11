@@ -91,3 +91,7 @@ Carátulas de las fichas de Steam:
 - [Titanfall 2](https://store.steampowered.com/app/1237970/)
 - [Battlefield 1](https://store.steampowered.com/app/1238840/)
 - [Among Us](https://store.steampowered.com/app/945360/)
+
+- [Tanga de hilo de encaje](https://womensecret.com/es/es/mujer/ropa-interior/bragas/tanga-tira-encaje-negro/4214271.html)
+- [Tanga de terciopelo y encaje](https://womensecret.com/es/es/mujer/ropa-interior/bragas/tanga-tira-terciopelo-y-encaje-marron/4984431.html)
+- [Pack de 3 tangas de algodón con logo](https://womensecret.com/es/es/mujer/ropa-interior/bragas/pack-3-tangas-tira-algodon-mix-logo/4934535.html)

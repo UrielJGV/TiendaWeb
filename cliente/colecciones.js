@@ -554,6 +554,30 @@ const portatilesNuevos = [
 ];
 const coleccionWS = [
   {
+    "id": "ws-3",
+    "nombre": "Tanga de hilo de encaje",
+    "tipo": "Women’secret",
+    "detalle": "Negro",
+    "precio": 895,
+    "img": "ws-3.webp"
+  },
+  {
+    "id": "ws-4",
+    "nombre": "Tanga de terciopelo y encaje",
+    "tipo": "Women’secret",
+    "detalle": "Marrón",
+    "precio": 1095,
+    "img": "ws-4.webp"
+  },
+  {
+    "id": "ws-5",
+    "nombre": "Pack de 3 tangas de algodón con logo",
+    "tipo": "Women’secret",
+    "detalle": "Multicolor",
+    "precio": 1895,
+    "img": "ws-5.webp"
+  },
+  {
     "id": "ws-0",
     "nombre": "Tanga de algodón y encaje",
     "tipo": "Women’secret",
