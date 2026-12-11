@@ -8,6 +8,11 @@ if (location.protocol==='file:' || (!SUPABASE_URL && !SUPABASE_PUBLIC_KEY)) {
   let datos;
   try { datos=JSON.parse(localStorage.getItem(clave)) || structuredClone(muestraInicial); }
   catch { datos=structuredClone(muestraInicial); }
+  // Incorpora las altas del catálogo a las demostraciones guardadas con versiones anteriores.
+  for (const tabla of ['categorias','productos']) {
+    const ids=new Set(datos[tabla].map(fila=>fila.id));
+    datos[tabla].push(...muestraInicial[tabla].filter(fila=>!ids.has(fila.id)));
+  }
   function guardar(cambio) {
     const copia=structuredClone(datos);
     const resultado=cambio(copia);

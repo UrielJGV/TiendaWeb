@@ -31,6 +31,10 @@ const muestraInicial = {
     {
       "id": 8,
       "nombre": "Redes"
+    },
+    {
+      "id": 9,
+      "nombre": "Componentes"
     }
   ],
   "productos": [
@@ -273,6 +277,206 @@ const muestraInicial = {
       "descripcion": "Router Wi-Fi 6 · Doble banda · AiMesh",
       "precio": 119,
       "stock": 5
+    },
+    {
+      "id": 1000,
+      "categoria_id": 1,
+      "nombre": "Logitech G502 HERO",
+      "descripcion": "Ratón gaming con sensor de 25.600 DPI.",
+      "precio": 39.95,
+      "stock": 5
+    },
+    {
+      "id": 1002,
+      "categoria_id": 1,
+      "nombre": "Razer DeathAdder Essential",
+      "descripcion": "Ratón óptico blanco de 6.400 DPI.",
+      "precio": 22.95,
+      "stock": 7
+    },
+    {
+      "id": 1003,
+      "categoria_id": 1,
+      "nombre": "Logitech M185",
+      "descripcion": "Ratón ambidiestro con receptor USB compacto.",
+      "precio": 12.95,
+      "stock": 8
+    },
+    {
+      "id": 1005,
+      "categoria_id": 1,
+      "nombre": "Logitech K120 QWERTZ",
+      "descripcion": "Teclado de membrana con cable USB y distribución QWERTZ.",
+      "precio": 16.95,
+      "stock": 10
+    },
+    {
+      "id": 1006,
+      "categoria_id": 1,
+      "nombre": "Corsair K55 RGB PRO",
+      "descripcion": "Teclado gaming negro con retroiluminación RGB.",
+      "precio": 54.95,
+      "stock": 11
+    },
+    {
+      "id": 1007,
+      "categoria_id": 1,
+      "nombre": "Logitech MK270",
+      "descripcion": "Conjunto de teclado y ratón inalámbricos.",
+      "precio": 29.95,
+      "stock": 12
+    },
+    {
+      "id": 1009,
+      "categoria_id": 1,
+      "nombre": "Logitech Brio 100",
+      "descripcion": "Webcam blanca para videollamadas en Full HD.",
+      "precio": 39.95,
+      "stock": 14
+    },
+    {
+      "id": 1010,
+      "categoria_id": 2,
+      "nombre": "Samsung 990 PRO 1 TB",
+      "descripcion": "SSD NVMe PCIe 4.0 en formato M.2, hasta 7.450 MB/s de lectura.",
+      "precio": 159.95,
+      "stock": 15
+    },
+    {
+      "id": 1012,
+      "categoria_id": 2,
+      "nombre": "Crucial BX500 480 GB",
+      "descripcion": "SSD SATA de 2,5 pulgadas para ampliar el almacenamiento.",
+      "precio": 44.95,
+      "stock": 6
+    },
+    {
+      "id": 1013,
+      "categoria_id": 2,
+      "nombre": "Samsung T7 Shield 1 TB",
+      "descripcion": "SSD externo azul con conexión USB-C.",
+      "precio": 129.95,
+      "stock": 7
+    },
+    {
+      "id": 1014,
+      "categoria_id": 2,
+      "nombre": "SanDisk Ultra Flair 128 GB",
+      "descripcion": "Memoria USB 3.0 con carcasa metálica.",
+      "precio": 16.95,
+      "stock": 8
+    },
+    {
+      "id": 1015,
+      "categoria_id": 2,
+      "nombre": "Seagate Expansion Portable 2 TB",
+      "descripcion": "Disco duro externo de 2 TB con conexión USB.",
+      "precio": 79.95,
+      "stock": 9
+    },
+    {
+      "id": 1017,
+      "categoria_id": 8,
+      "nombre": "TP-Link RE300",
+      "descripcion": "Repetidor Wi-Fi AC1200 de doble banda.",
+      "precio": 37.95,
+      "stock": 11
+    },
+    {
+      "id": 1020,
+      "categoria_id": 3,
+      "nombre": "Creative Pebble V2",
+      "descripcion": "Pareja de altavoces de escritorio con alimentación USB-C.",
+      "precio": 29.95,
+      "stock": 14
+    },
+    {
+      "id": 1021,
+      "categoria_id": 3,
+      "nombre": "HyperX Cloud Stinger 2",
+      "descripcion": "Auriculares gaming negros con micrófono.",
+      "precio": 44.95,
+      "stock": 15
+    },
+    {
+      "id": 1022,
+      "categoria_id": 3,
+      "nombre": "Logitech G435 LIGHTSPEED",
+      "descripcion": "Auriculares gaming inalámbricos en negro.",
+      "precio": 64.95,
+      "stock": 5
+    },
+    {
+      "id": 1024,
+      "categoria_id": 7,
+      "nombre": "AOC 24G4X",
+      "descripcion": "Monitor gaming de 23,8 pulgadas con panel Fast IPS Full HD a 180 Hz.",
+      "precio": 139.95,
+      "stock": 7
+    },
+    {
+      "id": 1025,
+      "categoria_id": 7,
+      "nombre": "BenQ GW2490T",
+      "descripcion": "Monitor IPS de 23,8 pulgadas, Full HD y 100 Hz.",
+      "precio": 149.95,
+      "stock": 8
+    },
+    {
+      "id": 1028,
+      "categoria_id": 9,
+      "nombre": "Corsair 4000D AIRFLOW",
+      "descripcion": "Caja de PC negra con lateral de cristal templado.",
+      "precio": 99.95,
+      "stock": 11
+    },
+    {
+      "id": 1029,
+      "categoria_id": 9,
+      "nombre": "AMD Ryzen 5 7600X",
+      "descripcion": "Procesador de sobremesa AM5 con frecuencia base de 4,7 GHz.",
+      "precio": 199.95,
+      "stock": 12
+    },
+    {
+      "id": 1030,
+      "categoria_id": 9,
+      "nombre": "Intel Core i5-12400F",
+      "descripcion": "Procesador de sobremesa con frecuencia base de 2,5 GHz. Requiere gráfica dedicada.",
+      "precio": 139.95,
+      "stock": 13
+    },
+    {
+      "id": 1031,
+      "categoria_id": 9,
+      "nombre": "Cooler Master Hyper 212 Black Edition",
+      "descripcion": "Disipador de torre para refrigerar el procesador por aire.",
+      "precio": 39.95,
+      "stock": 14
+    },
+    {
+      "id": 1033,
+      "categoria_id": 9,
+      "nombre": "Corsair RM750e",
+      "descripcion": "Fuente modular de 750 W con certificación 80 PLUS Gold.",
+      "precio": 109.95,
+      "stock": 5
+    },
+    {
+      "id": 1034,
+      "categoria_id": 9,
+      "nombre": "AMD Ryzen 7 7700X",
+      "descripcion": "Procesador de sobremesa AM5 con frecuencia base de 4,5 GHz.",
+      "precio": 249.95,
+      "stock": 6
+    },
+    {
+      "id": 1035,
+      "categoria_id": 9,
+      "nombre": "MSI B550-A PRO",
+      "descripcion": "Placa base ATX con socket AM4, memoria DDR4 y ranuras M.2.",
+      "precio": 119.95,
+      "stock": 7
     }
   ],
   "clientes": [

@@ -66,7 +66,7 @@ function visibles(productos,filtro) {
   const lista=productos.filter(p=>{
     const f=fichas[p.nombre];
     const texto=[p.nombre,p.descripcion,f?.sku,f?.detalle].join(' ');
-    return (!filtro || p.categoria_id===filtro) && normalizar(texto).includes(consulta);
+    return (!filtro || p.categoria_id===filtro || (filtro===-1 && f?.novedad)) && normalizar(texto).includes(consulta);
   });
   const orden=$('orden').value;
   if (orden==='menor') return lista.sort((a,b)=>a.precio-b.precio);
@@ -99,7 +99,7 @@ function pintar() {
   $('destacado').disabled=!productos.some(p=>p.nombre==='ASUS Zenbook 14 OLED');
   $('cliente').disabled=ocupado || !clientes.length;
   $('titular').textContent=clientes.find(c=>c.id===cliente)?.nombre || '';
-  $('filtros').innerHTML=[{id:0,nombre:'Todos'},...[...categorias].sort((a,b)=>Number(b.nombre==='Portátiles')-Number(a.nombre==='Portátiles'))].map(c=>
+  $('filtros').innerHTML=[{id:0,nombre:'Todos'},{id:-1,nombre:'Novedades de PcComponentes'},...[...categorias].sort((a,b)=>Number(b.nombre==='Portátiles')-Number(a.nombre==='Portátiles'))].map(c=>
     '<button class="filtro" data-filtro="'+Number(c.id)+'" aria-pressed="'+(c.id===filtro)+'">'+escapar(c.nombre)+'</button>').join('');
   const lista=visibles(productos,filtro);
   $('coincidencias').textContent=(filtro || $('buscar').value) ? lista.length+' resultados' : '';
