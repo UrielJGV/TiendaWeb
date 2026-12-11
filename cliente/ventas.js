@@ -52,6 +52,7 @@ function pintarVentas(){
   if(pre){
     if(ultimaVista!==v)$('buscar-reserva').value='';
     const cabecera=document.querySelector('.pre-cab');
+    cabecera.classList.toggle('moda',moda);
     cabecera.querySelector('h1').textContent=moda?'Women’secret':'Preventas';
     cabecera.querySelector('.kicker').textContent=moda?'Ropa interior':'Reservas de gaming';
     cabecera.querySelector('p:last-child').textContent=moda?'Elige modelo, color y talla para tu reserva de clase.':'Consolas, auriculares y 52 juegos de Steam para reservar.';

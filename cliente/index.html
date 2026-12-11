@@ -2,27 +2,32 @@
 <html lang="es">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#183c32"><title>MiTienda · Tecnología de escritorio</title>
+  <meta name="theme-color" content="#232542"><title>MiTienda · Tecnología, gaming y moda</title>
   <link rel="icon" href="iconos/shopping-bag.svg">
-  <link rel="stylesheet" href="vendor/bootstrap.min.css?v=entrega3"><link rel="stylesheet" href="estilos.css?v=entrega3">
-  <script defer src="config.js?v=entrega3"></script><script defer src="datos.js?v=entrega3"></script><script defer src="fichas.js?v=entrega3"></script><script defer src="muestra.js?v=entrega3"></script><script defer src="demo-local.js?v=entrega3"></script><script defer src="pedidos.js?v=entrega3"></script><script defer src="colecciones.js?v=entrega3"></script><script defer src="ventas.js?v=entrega3"></script><script defer src="app.js?v=entrega3"></script>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css?v=estudio1"><link rel="stylesheet" href="estilos.css?v=estudio1">
+  <script defer src="config.js?v=estudio1"></script><script defer src="datos.js?v=estudio1"></script><script defer src="fichas.js?v=estudio1"></script><script defer src="muestra.js?v=estudio1"></script><script defer src="demo-local.js?v=estudio1"></script><script defer src="pedidos.js?v=estudio1"></script><script defer src="colecciones.js?v=estudio1"></script><script defer src="ventas.js?v=estudio1"></script><script defer src="app.js?v=estudio1"></script>
 </head>
 <body>
+  <a class="salto" href="#inicio">Saltar al contenido</a>
   <header><div class="marco cabecera"><a class="marca" href="#inicio"><span class="marca-icono" aria-hidden="true">M</span>MiTienda</a>
-    <nav class="secciones" aria-label="Secciones de la tienda"><a href="#inicio">Tienda</a><a href="#preventas">Preventas</a><a href="#women-secret">Women’secret</a></nav><div class="sesion"><a class="ir-pedidos" href="#mis-pedidos">Mis pedidos</a><label for="cliente">Cliente</label><select class="form-select" id="cliente"><option>Cargando…</option></select><a class="enlace-carrito" href="#carrito"><img src="iconos/shopping-bag.svg" alt="">Carrito (<span id="contador">0</span>)</a></div>
+    <nav class="secciones" aria-label="Secciones de la tienda"><a href="#inicio">Tienda</a><a href="#preventas">Preventas</a><a href="#women-secret">Women’secret</a></nav><div class="sesion"><a class="ir-pedidos" href="#mis-pedidos">Mis pedidos</a><label for="cliente">Cliente</label><select class="form-select" id="cliente"><option>Cargando…</option></select><a class="enlace-carrito" href="#carrito"><img src="iconos/shopping-bag.svg" alt="">Carrito <span id="contador">0</span></a></div>
   </div></header>
-  <main id="inicio" class="marco"><div id="tienda-base"><section class="escaparate" aria-label="Portátil destacado">
-    <div class="hero-copy"><p class="etiqueta-hero">Portátiles ASUS</p><h1>Zenbook 14 <em>OLED</em></h1>
-    <p>14 pulgadas para llevar tus ideas a clase.</p><button id="destacado" type="button" disabled>Ver portátil <span aria-hidden="true">→</span></button></div>
+  <main id="inicio" class="marco"><div id="tienda-base"><div class="portadas"><section class="escaparate" aria-label="Portátil destacado">
+    <div class="hero-copy"><p class="etiqueta-hero">ASUS · Zenbook</p><h1>Zenbook<br>14 <em>OLED</em></h1>
+    <p>Pantalla OLED de 14″ · Intel Core Ultra 7</p><button id="destacado" type="button" disabled>Explorar portátil <span aria-hidden="true">→</span></button></div>
     <div class="hero-foto"><img src="imagenes/asus-1.webp" alt="ASUS Zenbook 14 OLED abierto en acabado plateado"></div></section>
-    <div class="barra-catalogo"><div><h2>Catálogo</h2><p id="resumen"></p></div><div class="herramientas">
+    <div class="colecciones-portada">
+      <a class="acceso gaming" href="#preventas"><div><span class="etiqueta">Gaming y Steam</span><strong>Preventas</strong><span class="flecha" aria-hidden="true">↗︎</span></div><img src="imagenes/hyperx.jpg" alt=""></a>
+      <a class="acceso moda" href="#women-secret"><div><span class="etiqueta">Ropa interior</span><strong>Women’secret</strong><span class="flecha" aria-hidden="true">↗︎</span></div><img src="imagenes/ws-1.webp" alt=""></a>
+    </div></div>
+    <div class="barra-catalogo"><div><h2>Catálogo de tecnología</h2><p id="resumen"></p></div><div class="herramientas">
     <label>Buscar<input type="search" id="buscar" placeholder="Modelo, RTX, OLED…" autocomplete="off"></label>
     <label>Ordenar<select id="orden"><option value="destacados">Destacados</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option></select></label></div></div>
     <div id="errores" aria-live="polite"></div>
     <div class="distribucion"><section aria-label="Catálogo de productos">
       <nav id="filtros" aria-label="Filtrar por categoría"></nav><p class="coincidencias" id="coincidencias" role="status"></p><div id="productos" class="productos" aria-live="polite">Cargando catálogo…</div>
     </section>
-    <aside id="carrito" aria-labelledby="tit-carrito"><div class="panel-top"><p class="kicker">Pedido actual</p><h2 id="tit-carrito">Tu carrito</h2><p id="titular"></p></div>
+    <aside id="carrito" aria-labelledby="tit-carrito"><div class="panel-top"><p class="kicker">Resumen de compra</p><h2 id="tit-carrito">Tu carrito</h2><p id="titular"></p></div>
       <div id="lineas"></div><div class="pie"><div class="total"><span>Total</span><strong id="total">0,00 €</strong></div>
       <button id="comprar" class="btn comprar" disabled>Revisar compra <span aria-hidden="true">→</span></button><div id="mensaje" role="status"></div></div>
     </aside></div>
